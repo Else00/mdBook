@@ -117,8 +117,8 @@ impl HelperDef for RenderToc {
                         // Hack for windows who tends to use `\` as separator instead of `/`
                         .replace('\\', "/");
 
-                    // Add link
-                    out.write(&tmp)?;
+                    // Add link (escape attribute to keep HTML/JS valid with quotes/apostrophes)
+                    out.write(&special_escape(&tmp))?;
                     out.write(if is_toc_html {
                         "\" target=\"_parent\">"
                     } else {
